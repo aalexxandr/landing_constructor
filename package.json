@@ -1,6 +1,8 @@
 {
   "name": "landing-builder",
   "private": true,
+  "type": "module",
+  "packageManager": "bun@1.1.20",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -11,10 +13,10 @@
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "db:setup": "npm run db:migrate -w @workspace/api && npm run db:seed -w @workspace/api",
-    "db:migrate": "npm run db:migrate -w @workspace/api",
-    "db:seed": "npm run db:seed -w @workspace/api",
-    "db:reset": "docker compose -f docker-compose.landing-test.yml down -v && docker compose -f docker-compose.landing-test.yml up -d && sleep 3 && npm run db:setup",
+    "db:setup": "bun run --filter @workspace/api db:migrate && bun run --filter @workspace/api db:seed",
+    "db:migrate": "bun run --filter @workspace/api db:migrate",
+    "db:seed": "bun run --filter @workspace/api db:seed",
+    "db:reset": "docker compose -f docker-compose.landing-test.yml down -v && docker compose -f docker-compose.landing-test.yml up -d && sleep 3 && bun run db:setup",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "prepare": "husky"
   },
@@ -35,5 +37,8 @@
     "*.{json,md}": [
       "prettier --write"
     ]
+  },
+  "dependencies": {
+    "next-devtools-mcp": "^0.3.10"
   }
 }
