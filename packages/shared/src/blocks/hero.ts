@@ -1,14 +1,14 @@
 import { z } from 'zod';
-import { baseBlockSchema } from './base.js';
+import { baseBlockSchema, emptyishToUndefined, MAX_CTA_LABEL_LENGTH } from './base';
 
 export const heroSchema = baseBlockSchema.extend({
   type: z.literal('hero'),
   props: z.object({
     title: z.string().min(1).max(200),
-    subtitle: z.string().max(500).optional(),
-    ctaLabel: z.string().min(1).max(30).optional(),
-    ctaHref: z.string().min(1).max(200).optional(),
-    imageUrl: z.string().url().max(500).optional(),
+    subtitle: emptyishToUndefined(z.string().max(500).optional()),
+    ctaLabel: emptyishToUndefined(z.string().min(1).max(MAX_CTA_LABEL_LENGTH).optional()),
+    ctaHref: emptyishToUndefined(z.string().min(1).max(200).optional()),
+    imageUrl: emptyishToUndefined(z.string().url().max(500).optional()),
   }),
 });
 

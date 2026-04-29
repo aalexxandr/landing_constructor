@@ -29,7 +29,6 @@ export default tseslint.config(
       '**/prisma/**',
       'eslint.config.js',
       '**/postcss.config.*',
-      '**/vitest.config.ts',
     ],
   },
 );

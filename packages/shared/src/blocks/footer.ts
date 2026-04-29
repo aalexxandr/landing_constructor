@@ -1,18 +1,21 @@
 import { z } from 'zod';
-import { baseBlockSchema } from './base.js';
+import { baseBlockSchema, dropEmptyLabelHrefPairs } from './base';
 
 export const footerSchema = baseBlockSchema.extend({
   type: z.literal('footer'),
   props: z.object({
     copyright: z.string().min(1).max(200),
-    links: z
-      .array(
-        z.object({
-          label: z.string().min(1).max(30),
-          href: z.string().min(1).max(200),
-        }),
-      )
-      .max(6),
+    links: z.preprocess(
+      dropEmptyLabelHrefPairs,
+      z
+        .array(
+          z.object({
+            label: z.string().min(1).max(30),
+            href: z.string().min(1).max(200),
+          }),
+        )
+        .max(6),
+    ),
   }),
 });
 

@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import { baseBlockSchema } from './base.js';
+import { baseBlockSchema, emptyishToUndefined, MAX_CTA_LABEL_LENGTH } from './base';
 
 export const ctaSchema = baseBlockSchema.extend({
   type: z.literal('cta'),
   props: z.object({
     title: z.string().min(1).max(200),
-    description: z.string().max(500).optional(),
-    buttonLabel: z.string().min(1).max(30),
+    description: emptyishToUndefined(z.string().max(500).optional()),
+    buttonLabel: z.string().min(1).max(MAX_CTA_LABEL_LENGTH),
     buttonHref: z.string().min(1).max(200),
   }),
 });

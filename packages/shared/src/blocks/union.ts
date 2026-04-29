@@ -1,11 +1,11 @@
 import { z } from 'zod';
-import { headerSchema } from './header.js';
-import { heroSchema } from './hero.js';
-import { textSchema } from './text.js';
-import { imageSchema } from './image.js';
-import { featuresSchema } from './features.js';
-import { ctaSchema } from './cta.js';
-import { footerSchema } from './footer.js';
+import { headerSchema } from './header';
+import { heroSchema } from './hero';
+import { textSchema } from './text';
+import { imageSchema } from './image';
+import { featuresSchema } from './features';
+import { ctaSchema } from './cta';
+import { footerSchema } from './footer';
 
 export const blockSchema = z.discriminatedUnion('type', [
   headerSchema,

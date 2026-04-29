@@ -1,19 +1,22 @@
 import { z } from 'zod';
-import { baseBlockSchema } from './base.js';
+import { baseBlockSchema, dropEmptyFeatureItems, emptyishToUndefined } from './base';
 
 export const featuresSchema = baseBlockSchema.extend({
   type: z.literal('features'),
   props: z.object({
-    title: z.string().max(200).optional(),
-    items: z
-      .array(
-        z.object({
-          title: z.string().min(1).max(100),
-          description: z.string().max(300),
-        }),
-      )
-      .min(1)
-      .max(6),
+    title: emptyishToUndefined(z.string().max(200).optional()),
+    items: z.preprocess(
+      dropEmptyFeatureItems,
+      z
+        .array(
+          z.object({
+            title: z.string().min(1).max(100),
+            description: z.string().max(300),
+          }),
+        )
+        .min(1)
+        .max(6),
+    ),
   }),
 });
 

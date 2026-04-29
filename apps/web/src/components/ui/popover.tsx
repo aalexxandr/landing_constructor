@@ -55,9 +55,14 @@ function PopoverContent({
   className,
   children,
   open,
+  onOpenChange: _onOpenChange,
   align = 'start',
   ...props
-}: React.HTMLAttributes<HTMLDivElement> & { open?: boolean; align?: 'start' | 'end' | 'center' }) {
+}: React.HTMLAttributes<HTMLDivElement> & {
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  align?: 'start' | 'end' | 'center';
+}) {
   if (!open) return null;
   return (
     <div

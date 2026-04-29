@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import { baseBlockSchema } from './base.js';
+import { baseBlockSchema, emptyishToUndefined } from './base';
 
 export const imageSchema = baseBlockSchema.extend({
   type: z.literal('image'),
   props: z.object({
     src: z.string().url().max(500),
     alt: z.string().max(200).optional().default(''),
-    caption: z.string().max(200).optional(),
+    caption: emptyishToUndefined(z.string().max(200).optional()),
   }),
 });
 

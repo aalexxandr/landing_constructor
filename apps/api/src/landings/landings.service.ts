@@ -1,4 +1,5 @@
 import {
+  Inject,
   Injectable,
   NotFoundException,
   ConflictException,
@@ -17,7 +18,7 @@ import { z } from 'zod';
 
 @Injectable()
 export class LandingsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
   async findAll(): Promise<LandingListItem[]> {
     const landings = await this.prisma.landing.findMany({
@@ -149,7 +150,15 @@ export class LandingsService {
     createdAt: Date;
     updatedAt: Date;
   }): Landing {
-    const blocks = z.array(blockSchema).parse(raw.blocks);
+    const parsed = z.array(blockSchema).safeParse(raw.blocks);
+    if (!parsed.success) {
+      throw new UnprocessableEntityException({
+        code: ErrorCodes.VALIDATION_FAILED,
+        message: 'Stored blocks do not match the current schema',
+        details: parsed.error.flatten(),
+      });
+    }
+    const blocks = parsed.data;
     return {
       id: raw.id,
       slug: raw.slug,

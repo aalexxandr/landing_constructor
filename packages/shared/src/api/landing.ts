@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { blockSchema } from '../blocks/union.js';
+import { blockSchema } from '../blocks/union';
 
 export const landingStatusSchema = z.enum(['DRAFT', 'PUBLISHED']);
 export type LandingStatus = z.infer<typeof landingStatusSchema>;

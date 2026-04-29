@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { baseBlockSchema } from './base.js';
+import { baseBlockSchema } from './base';
 
 export const textSchema = baseBlockSchema.extend({
   type: z.literal('text'),

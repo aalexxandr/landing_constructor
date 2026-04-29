@@ -16,7 +16,7 @@ import {
   footerSchema,
   footerDefaultProps,
   blockSchema,
-} from '../index.js';
+} from '../index';
 
 const id = uuid();
 
@@ -33,6 +33,24 @@ describe('header schema', () => {
       props: { ...headerDefaultProps, logoText: '' },
     });
     expect(result.success).toBe(false);
+  });
+
+  it('coerces empty optional CTA strings and drops empty nav rows', () => {
+    const result = headerSchema.safeParse({
+      id,
+      type: 'header',
+      props: {
+        ...headerDefaultProps,
+        ctaHref: '',
+        ctaLabel: 'OK',
+        navItems: [...headerDefaultProps.navItems, { label: '', href: '' }],
+      },
+    });
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data.props.ctaHref).toBeUndefined();
+      expect(result.data.props.navItems).toHaveLength(headerDefaultProps.navItems.length);
+    }
   });
 });
 

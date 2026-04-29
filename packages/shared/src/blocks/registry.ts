@@ -1,10 +1,10 @@
-import { headerSchema, headerDefaultProps } from './header.js';
-import { heroSchema, heroDefaultProps } from './hero.js';
-import { textSchema, textDefaultProps } from './text.js';
-import { imageSchema, imageDefaultProps } from './image.js';
-import { featuresSchema, featuresDefaultProps } from './features.js';
-import { ctaSchema, ctaDefaultProps } from './cta.js';
-import { footerSchema, footerDefaultProps } from './footer.js';
+import { headerSchema, headerDefaultProps } from './header';
+import { heroSchema, heroDefaultProps } from './hero';
+import { textSchema, textDefaultProps } from './text';
+import { imageSchema, imageDefaultProps } from './image';
+import { featuresSchema, featuresDefaultProps } from './features';
+import { ctaSchema, ctaDefaultProps } from './cta';
+import { footerSchema, footerDefaultProps } from './footer';
 
 export const blockRegistry = {
   header: { schema: headerSchema, defaults: headerDefaultProps, label: 'Header' },

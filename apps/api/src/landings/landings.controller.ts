@@ -8,6 +8,7 @@ import {
   Param,
   HttpCode,
   HttpStatus,
+  Inject,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
 import { LandingsService } from './landings.service';
@@ -17,7 +18,7 @@ import { UpdateLandingDto } from './dto/update-landing.dto';
 @ApiTags('landings')
 @Controller('landings')
 export class LandingsController {
-  constructor(private readonly landingsService: LandingsService) {}
+  constructor(@Inject(LandingsService) private readonly landingsService: LandingsService) {}
 
   @Get()
   @ApiOperation({ summary: 'List all landings (without blocks)' })
