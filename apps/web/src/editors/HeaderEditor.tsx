@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useForm, useWatch } from 'react-hook-form';
+import { useForm, useWatch, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { headerSchema, type HeaderBlock } from '@workspace/shared';
 import { FieldText } from './shared/FieldText';
@@ -18,11 +18,14 @@ export function HeaderEditor({ block, onChange }: EditorProps) {
   const {
     register,
     control,
+    setValue,
     formState: { errors },
   } = useForm<Props>({
     resolver: zodResolver(headerSchema.shape.props),
     defaultValues: block.props,
   });
+
+  const { fields } = useFieldArray({ control, name: 'navItems' });
 
   const values = useWatch({ control });
 
@@ -37,9 +40,9 @@ export function HeaderEditor({ block, onChange }: EditorProps) {
       <FieldText label="CTA href" error={errors.ctaHref} {...register('ctaHref')} />
       <FieldArray
         label="Nav items"
-        value={values.navItems ?? []}
+        value={fields.map(({ label, href }) => ({ label, href }))}
         onChange={(rows) => {
-          onChange({ ...(values as Props), navItems: rows as Props['navItems'] });
+          setValue('navItems', rows as Props['navItems'], { shouldDirty: true });
         }}
         columns={[
           { key: 'label', label: 'Label' },
