@@ -6,6 +6,11 @@ import { AppModule } from './app.module';
 import { patchNestJsSwagger } from 'nestjs-zod';
 
 async function bootstrap() {
+  if (process.env.NODE_ENV !== 'production') {
+    process.env.DATABASE_URL ??=
+      'postgresql://postgres:postgres@localhost:5432/landing_builder?schema=public';
+  }
+
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
   app.useLogger(app.get(Logger));
 

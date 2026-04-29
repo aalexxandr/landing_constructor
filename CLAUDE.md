@@ -27,8 +27,8 @@ Next.js 16, React 19.2, TS 5.7 strict, Tailwind 4 (admin only), CSS Modules (blo
 
 ## Common commands
 
-- `bun run dev` — start web + api together
-- `bun run db:setup` — run migrations + seed
+- `bun run dev` — from repo root: migrations + seed, then start web + api (set `SKIP_DB_BOOTSTRAP=1` to skip DB steps)
+- `bun run db:setup` — migrations + seed only (optional; `bun run dev` already does this)
 - `bun run db:reset` — wipe DB and re-seed
 - `bun run typecheck` — across all packages
 - `bun run lint`

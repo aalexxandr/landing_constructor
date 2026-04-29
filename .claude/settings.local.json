@@ -44,7 +44,8 @@
       "Bash(docker run *)",
       "Bash(PGPASSWORD=postgres psql -U postgres -h localhost -p 5433 -c '\\\\l')",
       "Bash(lsof -ti:4000)",
-      "Bash(jobs)"
+      "Bash(jobs)",
+      "Bash(git -C /Users/alexandr/dev/landings_constructor log --oneline apps/api/.env)"
     ]
   }
 }

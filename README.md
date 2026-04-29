@@ -8,23 +8,21 @@ A landing-page constructor built as a technical test task. Admin assembles landi
 
 ```bash
 git clone <repo>
-cd landing-builder
+cd <repo>
 
 # 1. Install dependencies (bun workspaces installs all packages)
 bun install
 
-# 2. Start Postgres
+# 2. Start Postgres (same credentials as the API dev defaults)
 docker compose -f docker-compose.landing-test.yml up -d
 
-# 3. Apply migrations and seed demo data
-cp apps/api/.env.example apps/api/.env
-bun run db:setup
-
-# 4. Start web + api
+# 3. Start web + API — migrations and demo seed run once, then both apps start
 bun run dev
 ```
 
-After step 4:
+No `.env` file is required for local work: the same database URL as Docker Compose is used by default. For production, set `DATABASE_URL` and use `SKIP_DB_BOOTSTRAP=1` (see `apps/api/.env.example`). Use `bun run dev` from the **repository root** so the DB is prepared before the API and web start.
+
+After step 3:
 
 - Admin UI: http://localhost:3000 (redirects to `/admin`)
 - API: http://localhost:4000/api
@@ -82,8 +80,8 @@ landing-builder/
 ## Useful commands
 
 ```bash
-bun run dev              # Start web + api in parallel
-bun run db:setup         # Run migrations + seed
+bun run dev              # From repo root: migrate + seed once, then web + api (use SKIP_DB_BOOTSTRAP=1 to skip)
+bun run db:setup         # Migrations + seed only (optional; `bun run dev` already does this)
 bun run db:reset         # Wipe DB and re-seed
 bun run typecheck        # TypeScript check across all packages
 bun run lint             # ESLint across all packages
@@ -100,8 +98,7 @@ Run through this checklist to verify a correct setup:
 
 - [ ] `bun install` completes without errors
 - [ ] `docker compose -f docker-compose.landing-test.yml up -d` starts Postgres
-- [ ] `bun run db:setup` applies migrations and seeds the demo landing
-- [ ] `bun run dev` starts both services (web on 3000, api on 4000)
+- [ ] `bun run dev` (from the repo root) runs migrations + seed, then starts web (3000) and API (4000)
 - [ ] `http://localhost:3000` redirects to `/admin`
 - [ ] `http://localhost:3000/landing/demo` renders all 7 blocks
 - [ ] Creating a new landing and adding blocks works end-to-end
