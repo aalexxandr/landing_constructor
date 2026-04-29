@@ -20,7 +20,7 @@ docker compose -f docker-compose.landing-test.yml up -d
 bun run dev
 ```
 
-No `.env` file is required for local work: the same database URL as Docker Compose is used by default. For production, set `DATABASE_URL` and use `SKIP_DB_BOOTSTRAP=1` (see `apps/api/.env.example`). Use `bun run dev` from the **repository root** so the DB is prepared before the API and web start.
+No `.env` file is required for local work: the API defaults to the same database URL as Docker Compose. On startup the API automatically runs `prisma migrate deploy` and seeds the demo landing. Set `SKIP_DB_BOOTSTRAP=1` to skip this (see `apps/api/.env.example`).
 
 After step 3:
 
