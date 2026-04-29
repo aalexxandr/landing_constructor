@@ -10,3 +10,5 @@ coverage/
 .playwright/
 test-results/
 playwright-report/
+.claude/settings.local.json
+*.tsbuildinfo
